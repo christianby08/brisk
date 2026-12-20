@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BRISK · Descargar para Windows</title>
+<meta name="claude:search" content="Página de descarga de BRISK, una aplicación para negocios en fase beta solo para Windows 10 y 11. Fondo beige con el logotipo en gris y rosa y un botón Windows que inicia la descarga automáticamente. Squeeze page de una sola acción.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;800&family=Oswald:wght@700&display=swap">
+<style>
+:root{--bg:#ddd5c8;--ink:#111;--gray:#706f6f;--rose:#c49a9c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#26221f;--ink:#f2ece2;--gray:#a9a5a0;--rose:#d4a5a8}}
+:root[data-theme="dark"]{--bg:#26221f;--ink:#f2ece2;--gray:#a9a5a0;--rose:#d4a5a8}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans",system-ui,sans-serif;display:grid;place-items:center;text-align:center}
+main{display:flex;flex-direction:column;align-items:center;padding:24px;max-width:100%}
+.logo{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.star{width:clamp(70px,12vw,140px);fill:var(--rose)}
+.word{display:flex;align-items:stretch;font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:clamp(90px,15vw,200px);line-height:.85;letter-spacing:-.02em}
+.word .b{color:#706f6f}.word .s{color:#a58b8d}.word .k{color:var(--rose)}
+.word .ri{display:flex;flex-direction:column;font-size:.5em;line-height:.85;color:#8a7c7d;justify-content:space-between;margin:0 .05em}
+.tag{font-weight:800;font-size:clamp(22px,3.2vw,40px);color:var(--gray);margin:0}
+.sub{font-size:clamp(16px,2.1vw,27px);margin:14px 0 46px}
+.btn{font:400 clamp(20px,2.2vw,28px) "Noto Sans",sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:6px 30px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.btn svg{width:.9em;height:.9em;fill:currentColor}
+.note{min-height:1.4em;margin:16px 0 0;font-size:15px;color:var(--gray)}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" role="img" aria-label="BRISK">
+    <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 58 38 100 50 58 62 50 100 42 62 0 50 42 38Z"/><path d="M50 14 66 34 86 50 66 66 50 86 34 66 14 50 34 34Z" opacity=".5"/></svg>
+    <div class="word" aria-hidden="true"><span class="b">B</span><span class="ri"><span>R</span><span>I</span></span><span class="s">S</span><span class="k">K</span></div>
+  </div>
+  <p class="tag">Tu negocio, a buen ritmo</p>
+  <p class="sub">En fase beta disponible solo para Windows 10/11</p>
+  <button class="btn" id="dl">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5 10.5 3.5v7.5H3zM11.5 3.4 21 2v9h-9.5zM3 12h7.5v7.5L3 18.5zM11.5 12H21v9l-9.5-1.4z"/></svg>
+    Windows
+  </button>
+  <p class="note" id="note" role="status"></p>
+</main>
+<script>
+// Pega aquí tu enlace de Dropbox. Debe terminar en dl=1 para que la descarga inicie sola.
+// Si copias el enlace con ?dl=0, el script lo cambia automáticamente.
+var DROPBOX_URL = "https://www.dropbox.com/scl/fi/wd5g1h0z3vcj7tts4ts6h/Multiversal-Rest-Beta-1.2.2-Portable.exe?rlkey=vilt9qz0tzgqlazsknii8mlvh&st=8e7jtcke&dl=1";
+
+document.getElementById("dl").addEventListener("click", function () {
+  var url = DROPBOX_URL.replace(/dl=0/, "dl=1");
+  if (!/dl=1/.test(url)) url += (url.indexOf("?") > -1 ? "&" : "?") + "dl=1";
+  document.getElementById("note").textContent = "Tu descarga está comenzando…";
+  window.location.href = url;
+});
+</script>
+</body>
+</html>
